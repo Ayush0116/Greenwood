@@ -229,3 +229,44 @@
 .footer-sublink-text {
   color: var(--color-grey-mid);
 }
+
+@media (max-width: 767px) {
+  .footer-root {
+    padding-top: var(--space-12);
+  }
+
+  .footer-container {
+    padding-bottom: var(--space-10);
+  }
+
+  .footer-grid {
+    gap: var(--space-8);
+  }
+
+  .footer-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer-contact-item {
+    min-height: 44px;
+  }
+
+  .footer-contact-text {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .footer-link--tel,
+  .footer-directions-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer-bottom__links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

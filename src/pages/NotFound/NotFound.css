@@ -65,3 +65,30 @@
   flex-wrap: wrap;
   gap: var(--space-4);
 }
+
+@media (max-width: 767px) {
+  .notfound-page {
+    padding: calc(70px + var(--space-8)) 0 var(--space-12);
+  }
+
+  .notfound-media {
+    height: 220px;
+  }
+
+  .notfound-content {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .notfound-title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+  }
+
+  .notfound-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .notfound-actions .btn {
+    width: 100%;
+  }
+}

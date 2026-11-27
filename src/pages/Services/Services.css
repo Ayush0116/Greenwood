@@ -166,3 +166,47 @@
   color: var(--color-text-soft);
   margin-bottom: 0;
 }
+
+@media (max-width: 767px) {
+  .services-intro {
+    padding: var(--space-10) 0 var(--space-6);
+  }
+
+  .services-list {
+    padding: var(--space-8) 0 var(--space-12);
+  }
+
+  .services-list__container {
+    gap: var(--space-12);
+  }
+
+  .service-feature__visual {
+    height: 240px;
+  }
+
+  .service-feature__content {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .service-feature__title {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+  }
+
+  .service-feature__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .service-feature__actions .btn {
+    width: 100%;
+  }
+
+  .services-process-link {
+    margin-top: var(--space-12);
+  }
+
+  .services-process-link__card {
+    padding: var(--space-6) var(--space-4);
+  }
+}

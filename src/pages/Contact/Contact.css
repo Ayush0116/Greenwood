@@ -285,3 +285,36 @@
 .contact-submit-btn {
   width: 100%;
 }
+
+@media (max-width: 767px) {
+  .contact-section {
+    padding: var(--space-12) 0 var(--space-16);
+  }
+
+  .contact-grid {
+    gap: var(--space-8);
+  }
+
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .contact-info-panel__title,
+  .contact-form-panel__title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+  }
+
+  .contact-link--tel,
+  .contact-map-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px !important;
+  }
+}

@@ -248,3 +248,24 @@ ul, ol {
 .delay-4 { transition-delay: 320ms; }
 .delay-5 { transition-delay: 400ms; }
 .delay-6 { transition-delay: 480ms; }
+
+/* ==========================================================================
+   MOBILE-ONLY REFINEMENTS (max-width: 767px)
+   Keeps desktop and tablet (>= 768px) 100% pixel-identical.
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root {
+    --container-pad: 1rem; /* 16px padding on narrow mobile */
+  }
+
+  /* Prevent iOS Safari automatic zoom on form input focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}

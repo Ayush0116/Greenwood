@@ -176,3 +176,29 @@
   height: 100%;
   object-fit: cover;
 }
+
+@media (max-width: 767px) {
+  .process-intro {
+    padding: var(--space-10) 0 var(--space-6);
+  }
+
+  .process-timeline-section {
+    padding: var(--space-10) 0 var(--space-12);
+  }
+
+  .process-item {
+    gap: var(--space-3);
+  }
+
+  .process-item__card {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .process-item__title {
+    font-size: var(--text-lg);
+  }
+
+  .process-item__visual {
+    height: 180px;
+  }
+}

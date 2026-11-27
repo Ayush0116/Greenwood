@@ -243,3 +243,29 @@
   color: var(--color-text);
   margin-bottom: 0;
 }
+
+@media (max-width: 767px) {
+  .service-detail-intro {
+    padding: var(--space-10) 0 var(--space-6);
+  }
+
+  .service-detail-layouts {
+    padding: var(--space-12) 0;
+  }
+
+  .layout-card__media {
+    height: 200px;
+  }
+
+  .layout-card__body {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .service-detail-considerations {
+    padding: var(--space-12) 0;
+  }
+
+  .gallery-item__media {
+    height: 180px;
+  }
+}
