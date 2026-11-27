@@ -5,6 +5,9 @@ import PageHero from '../../components/PageHero/PageHero';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import EnquiryCTA from '../../components/EnquiryCTA/EnquiryCTA';
 import Lightbox from '../../components/Lightbox/Lightbox';
+import LayoutSwitcher from '../../components/Motion/LayoutSwitcher/LayoutSwitcher';
+import MaterialLoupe from '../../components/Motion/MaterialLoupe/MaterialLoupe';
+import TiltMedia from '../../components/Motion/TiltMedia/TiltMedia';
 import services from '../../data/services';
 import './Kitchen.css';
 
@@ -16,7 +19,6 @@ export const Kitchen = () => {
 
   const kitchenData = services.find((s) => s.id === 'modular-kitchen');
 
-  const [layoutsRef, layoutsRevealed] = useReveal({ threshold: 0.1 });
   const [considerationsRef, considerationsRevealed] = useReveal({ threshold: 0.1 });
   const [galleryRef, galleryRevealed] = useReveal({ threshold: 0.1 });
 
@@ -51,40 +53,18 @@ export const Kitchen = () => {
         </div>
       </section>
 
-      {/* SECTION: KITCHEN LAYOUTS */}
-      <section className="service-detail-layouts">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Spatial Configurations"
-            title="Modular Kitchen Layouts to Explore"
-            description="Explore these fundamental layouts with our design consultants to find the ideal match for your floor plan and lifestyle."
-            align="left"
-          />
-
-          <div ref={layoutsRef} className={`service-detail-layouts__grid reveal-fade-up ${layoutsRevealed ? 'is-revealed' : ''}`}>
-            {kitchenData.layouts.map((layout, idx) => (
-              <div key={idx} className="layout-card">
-                <div className="layout-card__media">
-                  <img src={layout.image} alt={layout.alt} loading="lazy" />
-                  <span className="layout-card__tag">Layout 0{idx + 1}</span>
-                </div>
-                <div className="layout-card__body">
-                  <h3 className="layout-card__title">{layout.name}</h3>
-                  <p className="layout-card__desc">{layout.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* SECTION: PINNED 3D LAYOUT SWITCHER */}
+      <section className="service-detail-layouts-section">
+        <LayoutSwitcher layouts={kitchenData.layouts} />
       </section>
 
-      {/* SECTION: DESIGN CONSIDERATIONS */}
+      {/* SECTION: DESIGN CONSIDERATIONS WITH MATERIAL LOUPE */}
       <section className="service-detail-considerations">
         <div className="container">
           <SectionHeading
             eyebrow="Planning Principles"
             title="Key Kitchen Design Considerations"
-            description="General considerations we review with homeowners during the consultation and planning phase."
+            description="General considerations we review with homeowners during the consultation and planning phase. Hover images to inspect material joinery."
             align="center"
           />
 
@@ -100,7 +80,7 @@ export const Kitchen = () => {
         </div>
       </section>
 
-      {/* SECTION: GALLERY (DESIGN INSPIRATION) */}
+      {/* SECTION: GALLERY (DESIGN INSPIRATION) WITH TILTMEDIA */}
       <section className="service-detail-gallery">
         <div className="container">
           <SectionHeading
@@ -112,7 +92,7 @@ export const Kitchen = () => {
 
           <div ref={galleryRef} className={`gallery-grid reveal-fade-up ${galleryRevealed ? 'is-revealed' : ''}`}>
             {kitchenData.gallery.map((item, idx) => (
-              <div
+              <TiltMedia
                 key={idx}
                 className="gallery-item"
                 onClick={() => setLightboxIndex(idx)}
@@ -122,7 +102,9 @@ export const Kitchen = () => {
                 aria-label={`View ${item.title}`}
               >
                 <div className="gallery-item__media">
-                  <img src={item.image} alt={item.alt} loading="lazy" />
+                  <MaterialLoupe src={item.image} alt={item.alt} zoom={1.7}>
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                  </MaterialLoupe>
                   <div className="gallery-item__overlay">
                     <span className="gallery-item__zoom-cue">View Detail</span>
                   </div>
@@ -130,7 +112,7 @@ export const Kitchen = () => {
                 <div className="gallery-item__caption">
                   <h3 className="gallery-item__title">{item.title}</h3>
                 </div>
-              </div>
+              </TiltMedia>
             ))}
           </div>
         </div>

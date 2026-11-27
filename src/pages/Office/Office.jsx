@@ -5,7 +5,10 @@ import PageHero from '../../components/PageHero/PageHero';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import EnquiryCTA from '../../components/EnquiryCTA/EnquiryCTA';
 import Lightbox from '../../components/Lightbox/Lightbox';
+import CameraDolly from '../../components/Motion/CameraDolly/CameraDolly';
+import TiltMedia from '../../components/Motion/TiltMedia/TiltMedia';
 import services from '../../data/services';
+import images from '../../assets/images';
 import './Office.css';
 
 export const Office = () => {
@@ -36,22 +39,18 @@ export const Office = () => {
         alt={officeData.heroAlt}
       />
 
-      {/* INTRO */}
-      <section className="service-detail-intro">
-        <div className="container">
-          <div className="service-detail-intro__wrapper">
-            <span className="eyebrow">Workspaces That Empower Teams</span>
-            <h2 className="service-detail-intro__title">
-              Engineered for Corporate Clarity, Collaboration, and Longevity
-            </h2>
-            <p className="service-detail-intro__p">
-              Whether outfitting a director cabin, an agile open-plan floor, or a multi-participant boardroom, Greenwood Kitchen manufactures modular office furniture that blends commercial durability with architectural elegance. Our systems incorporate discreet cable management and modular flexibility to support business growth.
-            </p>
-          </div>
-        </div>
+      {/* SIGNATURE: CAMERA DOLLY ZOOM-OUT WITH ARCHITECTURAL GRID */}
+      <section className="office-dolly-section">
+        <CameraDolly
+          image={images.office.workstations}
+          alt="Collaborative open-plan office workstation pods"
+          eyebrow="Workplace Architecture"
+          title="From Focused Detail to Full Corporate Scale"
+          description="Whether planning a director cabin, an agile open-plan pod, or multi-participant boardroom facilities, our modular office systems integrate discreet cable management and modular flexibility to support business growth."
+        />
       </section>
 
-      {/* OFFICE SPACES */}
+      {/* OFFICE SPACES WITH TILTMEDIA */}
       <section className="service-detail-layouts">
         <div className="container">
           <SectionHeading
@@ -63,7 +62,7 @@ export const Office = () => {
 
           <div ref={layoutsRef} className={`service-detail-layouts__grid reveal-fade-up ${layoutsRevealed ? 'is-revealed' : ''}`}>
             {officeData.layouts.map((layout, idx) => (
-              <div key={idx} className="layout-card">
+              <TiltMedia key={idx} className="layout-card" maxTilt={5}>
                 <div className="layout-card__media">
                   <img src={layout.image} alt={layout.alt} loading="lazy" />
                   <span className="layout-card__tag">Zone 0{idx + 1}</span>
@@ -72,7 +71,7 @@ export const Office = () => {
                   <h3 className="layout-card__title">{layout.name}</h3>
                   <p className="layout-card__desc">{layout.description}</p>
                 </div>
-              </div>
+              </TiltMedia>
             ))}
           </div>
         </div>
@@ -100,7 +99,7 @@ export const Office = () => {
         </div>
       </section>
 
-      {/* GALLERY */}
+      {/* GALLERY WITH TILTMEDIA */}
       <section className="service-detail-gallery">
         <div className="container">
           <SectionHeading
@@ -112,7 +111,7 @@ export const Office = () => {
 
           <div ref={galleryRef} className={`gallery-grid reveal-fade-up ${galleryRevealed ? 'is-revealed' : ''}`}>
             {officeData.gallery.map((item, idx) => (
-              <div
+              <TiltMedia
                 key={idx}
                 className="gallery-item"
                 onClick={() => setLightboxIndex(idx)}
@@ -130,7 +129,7 @@ export const Office = () => {
                 <div className="gallery-item__caption">
                   <h3 className="gallery-item__title">{item.title}</h3>
                 </div>
-              </div>
+              </TiltMedia>
             ))}
           </div>
         </div>

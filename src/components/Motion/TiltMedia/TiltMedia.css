@@ -1,0 +1,39 @@
+.tilt-media-wrapper {
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.tilt-media-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--deg-x, 0deg)) rotateY(var(--deg-y, 0deg));
+  transition: transform 140ms ease-out;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.tilt-media-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc(50% - var(--mx, 0) * 40%) calc(50% - var(--my, 0) * 40%),
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: calc(abs(var(--mx, 0)) + abs(var(--my, 0)));
+  mix-blend-mode: overlay;
+  transition: opacity 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-media-inner {
+    transform: none !important;
+  }
+  .tilt-media-sheen {
+    display: none !important;
+  }
+}

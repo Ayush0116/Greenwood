@@ -3,6 +3,7 @@ import useReveal from '../../hooks/useReveal';
 import usePageMeta from '../../hooks/usePageMeta';
 import PageHero from '../../components/PageHero/PageHero';
 import EnquiryCTA from '../../components/EnquiryCTA/EnquiryCTA';
+import BlueprintReveal from '../../components/Motion/BlueprintReveal/BlueprintReveal';
 import processStages from '../../data/process';
 import images from '../../assets/images';
 import './Process.css';
@@ -25,6 +26,14 @@ export const Process = () => {
         image={images.hero.luxuryKitchen}
         alt="Interior design planning and modular kitchen craftsmanship"
       />
+
+      {/* SIGNATURE: BLUEPRINT TO ROOM APERTURE */}
+      <section className="process-blueprint-section">
+        <BlueprintReveal
+          completedImage={images.hero.luxuryKitchen}
+          alt="Completed luxury modular kitchen interior"
+        />
+      </section>
 
       {/* INTRO */}
       <section className="process-intro">

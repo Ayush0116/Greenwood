@@ -1,0 +1,150 @@
+.blueprint-scene {
+  position: relative;
+  width: 100%;
+  height: 200vh;
+  background-color: var(--color-warm-white);
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  .blueprint-scene {
+    height: auto;
+  }
+}
+
+.blueprint-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .blueprint-stage {
+    position: relative;
+    height: auto;
+    padding: var(--space-12) 0;
+  }
+}
+
+.blueprint-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 520px;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-beige);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-ivory);
+}
+
+@media (max-width: 767px) {
+  .blueprint-frame {
+    height: auto;
+  }
+}
+
+.blueprint-photo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Fades in as blueprint dissolves */
+  opacity: calc(var(--progress, 0) * 1.4);
+  transition: opacity 120ms linear;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .blueprint-photo-layer {
+    position: relative;
+    height: 320px;
+    opacity: 1;
+  }
+}
+
+.blueprint-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blueprint-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(42, 41, 37, 0.45) 0%, transparent 60%);
+}
+
+.blueprint-drawing-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: calc(1 - var(--progress, 0) * 1.2);
+  transition: opacity 120ms linear;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .blueprint-drawing-layer {
+    display: none;
+  }
+}
+
+.blueprint-svg {
+  width: 90%;
+  height: 90%;
+}
+
+.blueprint-overlay-text {
+  position: absolute;
+  bottom: var(--space-6);
+  left: var(--space-6);
+  right: var(--space-6);
+  z-index: 5;
+  background-color: rgba(250, 248, 243, 0.94);
+  backdrop-filter: blur(8px);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-beige);
+  max-width: 600px;
+}
+
+.blueprint-title {
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.blueprint-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-scene {
+    height: auto !important;
+  }
+  .blueprint-stage {
+    position: relative !important;
+    height: auto !important;
+  }
+  .blueprint-drawing-layer {
+    display: none !important;
+  }
+  .blueprint-photo-layer {
+    opacity: 1 !important;
+  }
+}

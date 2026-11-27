@@ -1,0 +1,113 @@
+.sliding-panels-scene {
+  position: relative;
+  width: 100%;
+  height: 200vh;
+  background-color: var(--color-warm-white);
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  .sliding-panels-scene {
+    height: auto;
+  }
+}
+
+.sliding-panels-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .sliding-panels-stage {
+    position: relative;
+    height: auto;
+    padding: var(--space-12) 0;
+  }
+}
+
+.sliding-panels-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  height: 500px;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-beige);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 767px) {
+  .sliding-panels-frame {
+    height: auto;
+  }
+}
+
+.sliding-panels-interior {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .sliding-panels-interior {
+    position: relative;
+  }
+}
+
+.sliding-shutter {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  z-index: 3;
+  will-change: transform;
+  border: 1px solid rgba(227, 215, 195, 0.5);
+  transition: transform 100ms linear;
+}
+
+.sliding-shutter--left {
+  left: 0;
+  background-position: left center;
+  transform: translate3d(calc(var(--progress, 0) * -102%), 0, 0);
+}
+
+.sliding-shutter--right {
+  right: 0;
+  background-position: right center;
+  transform: translate3d(calc(var(--progress, 0) * 102%), 0, 0);
+}
+
+@media (max-width: 767px) {
+  .sliding-shutter {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliding-panels-scene {
+    height: auto !important;
+  }
+  .sliding-panels-stage {
+    position: relative !important;
+    height: auto !important;
+  }
+  .sliding-shutter {
+    display: none !important;
+  }
+}

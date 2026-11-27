@@ -1,13 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from '../../assets/icons';
+import useMagnetic from '../../motion/useMagnetic';
 import './Button.css';
 
 /**
- * Button Component
- * Renders a React Router Link (for internal routes), an <a> (for external, tel, mailto),
- * or a <button> (for form/actions).
- * Variants: 'primary' | 'secondary' | 'text'
+ * Button Component (Enhanced with Magnetic Micro-Interaction)
+ * Renders Link, <a>, or <button> with optional cursor attraction on primary CTAs.
  */
 export const Button = ({
   children,
@@ -23,8 +22,10 @@ export const Button = ({
   rel,
   ariaLabel,
   icon = true,
+  magnetic = false,
   ...rest
 }) => {
+  const magneticRef = useMagnetic(variant === 'primary' || magnetic ? 6 : 0);
   const classes = `btn btn--${variant} btn--${size} ${className}`.trim();
 
   const content = (
@@ -43,7 +44,7 @@ export const Button = ({
 
   if (to) {
     return (
-      <Link to={to} className={classes} aria-label={ariaLabel} {...rest}>
+      <Link ref={magneticRef} to={to} className={classes} aria-label={ariaLabel} {...rest}>
         {content}
       </Link>
     );
@@ -52,6 +53,7 @@ export const Button = ({
   if (href) {
     return (
       <a
+        ref={magneticRef}
         href={href}
         className={classes}
         target={target}
@@ -66,6 +68,7 @@ export const Button = ({
 
   return (
     <button
+      ref={magneticRef}
       type={type}
       className={classes}
       onClick={onClick}

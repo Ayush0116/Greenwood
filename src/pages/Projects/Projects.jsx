@@ -4,6 +4,8 @@ import usePageMeta from '../../hooks/usePageMeta';
 import PageHero from '../../components/PageHero/PageHero';
 import EnquiryCTA from '../../components/EnquiryCTA/EnquiryCTA';
 import Lightbox from '../../components/Lightbox/Lightbox';
+import TiltMedia from '../../components/Motion/TiltMedia/TiltMedia';
+import useFlip from '../../motion/useFlip';
 import projects, { projectCategories } from '../../data/projects';
 import images from '../../assets/images';
 import './Projects.css';
@@ -23,6 +25,9 @@ export const Projects = () => {
     if (activeCategory === 'All') return projects;
     return projects.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
+
+  // Native FLIP animation hook to smoothly transition cards across filter state changes
+  const flipContainerRef = useFlip(activeCategory, '.project-card');
 
   return (
     <div className="projects-page">
@@ -70,17 +75,22 @@ export const Projects = () => {
             })}
           </div>
 
-          {/* Editorial Asymmetric Masonry Grid */}
+          {/* Editorial Asymmetric Masonry Grid with FLIP and Tilt */}
           <div
-            ref={gridRef}
+            ref={(node) => {
+              gridRef.current = node;
+              flipContainerRef.current = node;
+            }}
             className={`projects-grid reveal-fade-up ${gridRevealed ? 'is-revealed' : ''}`}
           >
             {filteredProjects.map((item, index) => {
               // Asymmetric spans for editorial feel
               const isFeatured = index === 0 || index === 7;
               return (
-                <div
+                <TiltMedia
                   key={item.id}
+                  data-id={item.id}
+                  maxTilt={4}
                   className={`project-card ${isFeatured ? 'project-card--featured' : ''}`}
                   onClick={() => setLightboxIndex(index)}
                   onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIndex(index); }}
@@ -105,7 +115,7 @@ export const Projects = () => {
                     <h3 className="project-card__title">{item.title}</h3>
                     <p className="project-card__desc">{item.description}</p>
                   </div>
-                </div>
+                </TiltMedia>
               );
             })}
           </div>

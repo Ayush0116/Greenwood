@@ -1,6 +1,7 @@
 import React from 'react';
 import usePageMeta from '../../hooks/usePageMeta';
 import Button from '../../components/Button/Button';
+import DepthStack from '../../components/Motion/DepthStack/DepthStack';
 import images from '../../assets/images';
 import './NotFound.css';
 
@@ -13,15 +14,18 @@ export const NotFound = () => {
   return (
     <div className="notfound-page">
       <div className="container notfound-container">
-        <div className="notfound-card">
-          <div className="notfound-media">
-            <img
-              src={images.hero.minimalLiving}
-              alt="Subtle warm architectural interior"
-              className="notfound-img"
-            />
-          </div>
-
+        <DepthStack
+          enableDaylight={true}
+          backgroundMedia={
+            <div className="notfound-media">
+              <img
+                src={images.hero.minimalLiving}
+                alt="Subtle warm architectural interior"
+                className="notfound-img"
+              />
+            </div>
+          }
+        >
           <div className="notfound-content">
             <span className="eyebrow">Error 404</span>
             <h1 className="notfound-title">Space Not Found</h1>
@@ -30,7 +34,7 @@ export const NotFound = () => {
             </p>
 
             <div className="notfound-actions">
-              <Button to="/" variant="primary" size="md">
+              <Button to="/" variant="primary" size="md" magnetic={true}>
                 Return Home
               </Button>
               <Button to="/contact" variant="secondary" size="md">
@@ -38,7 +42,7 @@ export const NotFound = () => {
               </Button>
             </div>
           </div>
-        </div>
+        </DepthStack>
       </div>
     </div>
   );

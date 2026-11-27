@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero/PageHero';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import EnquiryCTA from '../../components/EnquiryCTA/EnquiryCTA';
 import Button from '../../components/Button/Button';
+import TiltMedia from '../../components/Motion/TiltMedia/TiltMedia';
 import businessInfo from '../../data/business';
 import services from '../../data/services';
 import images from '../../assets/images';
@@ -31,7 +32,7 @@ export const About = () => {
         alt="Bright airy modern interior crafted with warmth and restraint"
       />
 
-      {/* BRAND STORY */}
+      {/* BRAND STORY WITH 3D EXPLODED DEPTH LAYERING */}
       <section className="about-story">
         <div className="container">
           <div ref={storyRef} className={`about-story__grid reveal-fade-up ${storyRevealed ? 'is-revealed' : ''}`}>
@@ -64,26 +65,26 @@ export const About = () => {
             </div>
 
             <div className="about-story__visual">
-              <div className="about-story__image-main">
+              <TiltMedia className="about-story__image-main" maxTilt={5}>
                 <img
                   src={images.kitchen.countertop}
                   alt="Precision craftsmanship and premium countertop surfaces"
                   loading="lazy"
                 />
-              </div>
-              <div className="about-story__image-sub">
+              </TiltMedia>
+              <TiltMedia className="about-story__image-sub" maxTilt={8}>
                 <img
                   src={images.office.storage}
                   alt="Clean modular architectural storage units"
                   loading="lazy"
                 />
-              </div>
+              </TiltMedia>
             </div>
           </div>
         </div>
       </section>
 
-      {/* DESIGN VALUES & PHILOSOPHY */}
+      {/* DESIGN VALUES & PHILOSOPHY WITH TILTMEDIA */}
       <section className="about-values">
         <div className="container">
           <SectionHeading
@@ -94,37 +95,37 @@ export const About = () => {
           />
 
           <div ref={valuesRef} className={`about-values__grid reveal-fade-up ${valuesRevealed ? 'is-revealed' : ''}`}>
-            <div className="about-value-card">
+            <TiltMedia className="about-value-card" maxTilt={4}>
               <span className="about-value-card__num">01</span>
               <h3 className="about-value-card__title">Authentic Craftsmanship</h3>
               <p className="about-value-card__desc">
                 We combine modern precision engineering with disciplined finishing techniques, selecting surface materials that endure daily wear while feeling warm and natural to the touch.
               </p>
-            </div>
+            </TiltMedia>
 
-            <div className="about-value-card">
+            <TiltMedia className="about-value-card" maxTilt={4}>
               <span className="about-value-card__num">02</span>
               <h3 className="about-value-card__title">Human-Centric Ergonomics</h3>
               <p className="about-value-card__desc">
                 Every dimension is considered: working counter heights, drawer pull resistances, reach zones, and traffic clearances are calibrated for seamless intuitive usage.
               </p>
-            </div>
+            </TiltMedia>
 
-            <div className="about-value-card">
+            <TiltMedia className="about-value-card" maxTilt={4}>
               <span className="about-value-card__num">03</span>
               <h3 className="about-value-card__title">Continual Design Innovation</h3>
               <p className="about-value-card__desc">
                 We continuously evolve our modular systems, integrating discrete lighting profiles, contemporary textures, and modular hardware that set new standards in interior design.
               </p>
-            </div>
+            </TiltMedia>
 
-            <div className="about-value-card">
+            <TiltMedia className="about-value-card" maxTilt={4}>
               <span className="about-value-card__num">04</span>
               <h3 className="about-value-card__title">One-Stop Solution</h3>
               <p className="about-value-card__desc">
                 From kitchen cabinetry to bedroom wardrobe sanctuaries and complete office furniture fit-outs, we offer a harmonised design aesthetic across residential and corporate domains.
               </p>
-            </div>
+            </TiltMedia>
           </div>
         </div>
       </section>

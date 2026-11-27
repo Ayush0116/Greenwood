@@ -5,7 +5,12 @@ import PageHero from '../../components/PageHero/PageHero';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import EnquiryCTA from '../../components/EnquiryCTA/EnquiryCTA';
 import Lightbox from '../../components/Lightbox/Lightbox';
+import CabinetDoors from '../../components/Motion/CabinetDoors/CabinetDoors';
+import SlidingPanels from '../../components/Motion/SlidingPanels/SlidingPanels';
+import TiltMedia from '../../components/Motion/TiltMedia/TiltMedia';
+import MaterialLoupe from '../../components/Motion/MaterialLoupe/MaterialLoupe';
 import services from '../../data/services';
+import images from '../../assets/images';
 import './Wardrobe.css';
 
 export const Wardrobe = () => {
@@ -51,6 +56,27 @@ export const Wardrobe = () => {
         </div>
       </section>
 
+      {/* SIGNATURE 1: CABINET DOORS HINGE REVEAL */}
+      <section className="wardrobe-doors-section">
+        <CabinetDoors
+          coverImage={images.wardrobe.hinged}
+          revealedContent={
+            <div className="cabinet-doors-interior-content">
+              <span className="eyebrow">Internal Architecture</span>
+              <h3 className="cabinet-doors-interior-title">Precision Fitted Wardrobe Interiors</h3>
+              <p className="cabinet-doors-interior-desc">
+                Engineered hanging zones, dual pull-out shoe tiers, and sensor-illuminated shelving designed flush with your room ceiling.
+              </p>
+              <img
+                src={images.wardrobe.shelving}
+                alt="Organized internal wardrobe compartments"
+                className="cabinet-doors-interior-img"
+              />
+            </div>
+          }
+        />
+      </section>
+
       {/* WARDROBE STYLES */}
       <section className="service-detail-layouts">
         <div className="container">
@@ -63,7 +89,7 @@ export const Wardrobe = () => {
 
           <div ref={layoutsRef} className={`service-detail-layouts__grid reveal-fade-up ${layoutsRevealed ? 'is-revealed' : ''}`}>
             {wardrobeData.layouts.map((layout, idx) => (
-              <div key={idx} className="layout-card">
+              <TiltMedia key={idx} className="layout-card" maxTilt={5}>
                 <div className="layout-card__media">
                   <img src={layout.image} alt={layout.alt} loading="lazy" />
                   <span className="layout-card__tag">Style 0{idx + 1}</span>
@@ -72,10 +98,23 @@ export const Wardrobe = () => {
                   <h3 className="layout-card__title">{layout.name}</h3>
                   <p className="layout-card__desc">{layout.description}</p>
                 </div>
-              </div>
+              </TiltMedia>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* SIGNATURE 2: SLIDING PANELS REVEAL */}
+      <section className="wardrobe-sliding-demo">
+        <SlidingPanels coverImage={images.wardrobe.sliding}>
+          <div className="sliding-demo-content">
+            <span className="eyebrow">Smooth Glide Technology</span>
+            <h3 className="sliding-demo-title">Effortless Sliding Shutters</h3>
+            <p className="sliding-demo-desc">
+              Anti-jump bottom roller mechanisms and soft-closing dampers ensure shutters glide noiselessly across floor-to-ceiling tracks.
+            </p>
+          </div>
+        </SlidingPanels>
       </section>
 
       {/* DESIGN CONSIDERATIONS */}
@@ -112,7 +151,7 @@ export const Wardrobe = () => {
 
           <div ref={galleryRef} className={`gallery-grid reveal-fade-up ${galleryRevealed ? 'is-revealed' : ''}`}>
             {wardrobeData.gallery.map((item, idx) => (
-              <div
+              <TiltMedia
                 key={idx}
                 className="gallery-item"
                 onClick={() => setLightboxIndex(idx)}
@@ -122,7 +161,9 @@ export const Wardrobe = () => {
                 aria-label={`View ${item.title}`}
               >
                 <div className="gallery-item__media">
-                  <img src={item.image} alt={item.alt} loading="lazy" />
+                  <MaterialLoupe src={item.image} alt={item.alt} zoom={1.7}>
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                  </MaterialLoupe>
                   <div className="gallery-item__overlay">
                     <span className="gallery-item__zoom-cue">View Detail</span>
                   </div>
@@ -130,7 +171,7 @@ export const Wardrobe = () => {
                 <div className="gallery-item__caption">
                   <h3 className="gallery-item__title">{item.title}</h3>
                 </div>
-              </div>
+              </TiltMedia>
             ))}
           </div>
         </div>

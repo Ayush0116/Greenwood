@@ -1,0 +1,88 @@
+.threshold-scene {
+  position: relative;
+  width: 100%;
+  height: 200vh;
+  background-color: var(--color-warm-white);
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  .threshold-scene {
+    height: 140vh;
+  }
+}
+
+.threshold-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.threshold-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.threshold-layer--outgoing {
+  z-index: 1;
+  transform: scale(calc(1 + var(--progress, 0) * 0.08));
+  opacity: calc(1 - var(--progress, 0) * 1.5);
+  transition: opacity 100ms linear;
+}
+
+.threshold-layer--incoming {
+  z-index: 2;
+  /* Aperture expands from center inset(28% 32% round 8px) to inset(0% 0% round 0px) */
+  clip-path: inset(
+    calc((1 - var(--progress, 0)) * 28%)
+    calc((1 - var(--progress, 0)) * 30%)
+    round calc((1 - var(--progress, 0)) * 12px)
+  );
+  will-change: clip-path;
+}
+
+.threshold-aperture-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--color-wood);
+  opacity: calc(1 - var(--progress, 0) * 0.8);
+  clip-path: inset(
+    calc((1 - var(--progress, 0)) * 28%)
+    calc((1 - var(--progress, 0)) * 30%)
+    round calc((1 - var(--progress, 0)) * 12px)
+  );
+  z-index: 5;
+}
+
+.threshold-incoming-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .threshold-scene {
+    height: auto !important;
+  }
+  .threshold-stage {
+    position: relative !important;
+    height: auto !important;
+  }
+  .threshold-layer {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+  .threshold-aperture-frame {
+    display: none !important;
+  }
+}
