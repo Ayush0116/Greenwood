@@ -23,19 +23,21 @@
 
 .intro-container {
   text-align: center;
+  width: 100%;
   max-width: 800px;
 }
 
 .intro-title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-size: clamp(1.8rem, 5vw, 4.5rem);
   font-weight: 600;
   color: var(--color-text);
-  letter-spacing: 0.12em;
-  margin-bottom: var(--space-4);
+  letter-spacing: 0.08em;
+  margin: 0 0 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
+  white-space: nowrap;
 }
 
 .intro-letter {

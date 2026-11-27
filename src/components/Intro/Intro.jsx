@@ -89,7 +89,7 @@ export const Intro = ({ onComplete }) => {
     >
       <div className="intro-container">
         {/* Screen reader full name */}
-        <span className="sr-only">Greenwood Kitchen — Crafting Spaces. Creating Homes.</span>
+        <span className="sr-only">Greenwood Crafting Spaces. Creating Homes.</span>
 
         {/* Animated letter-by-letter brand title */}
         <h1 className="intro-title" aria-hidden="true">
